@@ -1,0 +1,24 @@
+1. Crea 3 carpetas (dentro de vmonfort) llamadas uno, dos y tres con un solo comando. *
+    mkdir uno dos tres
+
+2. Con un solo comando crea un archivo llamado un.txt que contenga tu nombre y apellidos. *
+    echo "Mabel San Román Fuentes" > un.txt
+
+3. Continúa en tu carpeta vmonfort. Copia el archivo llamado processos.txt dentro de la carpeta dos. *
+    cp ../procesos.txt ./dos/
+
+4. Sobre el archivo processos.txt muestra los procesos que sean del usuario root. *
+    grep root ./procesos.txt
+
+5. Sobre el archivo processos.txt muestra los identificadores (PID, columna 2) y la hora de ejecución (START, columna 9). *
+    cat ./procesos.txt | awk '{print $2 "***" $9}'
+
+6. Sobre el archivo processos.txt muestra los procesos que son los vuestros (de vuestro usuario) y que aparezca el número de línea a su lado. *
+    grep -n vicen procesos.txt
+
+7. Sobre el archivo processos.txt muestra las columnas 1, 2 y 11 de los procesos con un PID mayor o igual a 100 y menor a 1000, separadas por dos puntos. *
+    awk '$2 >= 100 && $2 < 1000 {print $1 ":" $2 ":" $11}' procesos.txt
+
+awk '{print $1"***" $2"***" $3"***"}'
+
+awk -F "--" '{print $3}'
